@@ -4,18 +4,6 @@
 
 This repository contains a Playwright Test Automation project for [SauceDemo](https://www.saucedemo.com/). It uses TypeScript, the Page Object Model (POM), reusable browser configurations, and custom Copilot agents for planning, generating, and healing Playwright tests.
 
-The suite covers login, catalog sorting, product details, cart behavior, checkout, navigation, responsive UI, accessibility, session security, reliability, and end-to-end purchase flows.
-
-## Latest Validation
-
-The Chromium suite was most recently run with 74 discovered tests:
-
-- **69 passed**
-- **5 fixme/skipped**
-- **0 failed**
-
-The skipped tests represent verified SauceDemo behaviors that differ from the original expectations: direct overview access, sort-state reset between pages, reset-app cart button state, and menu Escape-key behavior.
-
 ## Technology Stack
 
 - [Playwright Test](https://playwright.dev/) 1.66.1
@@ -61,35 +49,6 @@ Reusable locators and actions are kept in `pages/`:
 | `CheckoutCompletePage` | Order confirmation and Back Home action |
 
 Tests keep assertions and user scenarios in `tests/*.spec.ts` while Page Objects own locators and reusable interactions.
-
-## Test Coverage
-
-The suite includes:
-
-1. Authentication and session management
-2. Inventory catalog and sorting
-3. Product details
-4. Cart management
-5. Checkout validation and totals
-6. Menu, reset, logout, and navigation behavior
-7. Desktop, tablet, mobile, keyboard, and accessibility behavior
-8. Network, console, URL, and session reliability
-9. Cross-browser and end-to-end purchase smoke scenarios
-10. Negative cases and direct protected-route navigation
-
-Representative test files include:
-
-- `tests/login.spec.ts`
-- `tests/inventory.spec.ts`
-- `tests/product-details.spec.ts`
-- `tests/cart.spec.ts`
-- `tests/checkout.spec.ts`
-- `tests/navigation.spec.ts`
-- `tests/ui.spec.ts`
-- `tests/reliability.spec.ts`
-- `tests/e2e.spec.ts`
-- `tests/regression-coverage.spec.ts`
-- `tests/sauce-demo-*.spec.ts`
 
 ## Prerequisites
 
@@ -190,19 +149,6 @@ Device profiles are based on Playwright desktop browser profiles:
 To enable a local or custom base URL, add `baseURL` under `use` in `playwright.config.ts` and use `page.goto('/')` or `page.goto('')` as appropriate.
 
 To enable a local web server, configure the existing `webServer` section in `playwright.config.ts`.
-
-## Test Credentials
-
-SauceDemo accepts the password `secret_sauce` for supported users.
-
-| Username | Typical use |
-| --- | --- |
-| `standard_user` | Main positive-flow testing |
-| `locked_out_user` | Locked-out authentication behavior |
-| `problem_user` | Known application defects |
-| `performance_glitch_user` | Delayed rendering and responsiveness |
-| `error_user` | Error-prone application actions |
-| `visual_user` | Visual/layout behavior |
 
 ## Custom Playwright Agents
 
