@@ -210,11 +210,43 @@ The `.github/agents/` directory contains three repository-specific Copilot agent
 
 ### Agent Installation
 
-The custom agents are already included in this repository and do not require a separate package installation. To enable them in VS Code:
+The custom agents are repository files, not a separate npm package. They are generated and installed by the Playwright package already listed in `package.json`.
+
+To generate or reinstall the agents for GitHub Copilot / VS Code, run this command from the repository root:
+
+```powershell
+npx playwright init-agents --loop=copilot
+```
+
+For the legacy VS Code chatmode format, use:
+
+```powershell
+npx playwright init-agents --loop=vscode
+```
+
+Optional agent initialization flags:
+
+```powershell
+npx playwright init-agents --loop=copilot --project=chromium
+npx playwright init-agents --loop=copilot --config=playwright.config.ts --prompts
+```
+
+The initialization command:
+
+- Creates or refreshes `.github/agents/playwright-test-planner.agent.md`
+- Creates or refreshes `.github/agents/playwright-test-generator.agent.md`
+- Creates or refreshes `.github/agents/playwright-test-healer.agent.md`
+- Adds or updates `.vscode/mcp.json`
+- Creates `.github/workflows/copilot-setup-steps.yml` when it does not exist
+- Adds the Playwright seed test and supporting setup files when needed
+
+Re-running `init-agents` is safe for setup, but it may overwrite the existing agent definition files. Back up customized instructions before regenerating them.
+
+Manual installation order in VS Code:
 
 1. Install Node.js LTS and npm.
 2. Open this repository in VS Code.
-3. Install the Microsoft Copilot and GitHub Copilot Chat extensions in VS Code, if they are not already installed.
+3. Install Microsoft GitHub Copilot and GitHub Copilot Chat in VS Code, if they are not already installed.
 4. Install the project dependencies:
 
    ```powershell
