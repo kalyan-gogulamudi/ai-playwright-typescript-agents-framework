@@ -19,6 +19,11 @@ Explore the user interface of the web application at https://www.saucedemo.com.
 
 Based on your exploration, create a comprehensive regression test plan covering all functional modules, positive and negative scenarios, edge cases, and end-to-end user workflows on this e-commerce demo site.
 
+### API test
+Explore the API documentation and endpoints at https://fakestoreapi.com/docs.
+
+Based on your exploration, create a comprehensive test plan covering the critical smoke, sanity, and regression test scenarios for this API. 
+
 ## Test Generator
 
 Generate Playwright tests for all the test scenarios provided in the test plan.
